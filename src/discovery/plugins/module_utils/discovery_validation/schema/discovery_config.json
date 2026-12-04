@@ -6,14 +6,14 @@
     "discovery_mechanism": {
       "type": "string",
       "enum": ["ome", "magellan"],
-      "description": "Discovery mechanism: ome or magellan."
+      "description": "Discovery mechanism: ome (default) or magellan. When omitted, discovery defaults to ome."
     },
     "ome_ip": {
       "type": "string",
-      "description": "IP address of the Dell OpenManage Enterprise (OME) instance."
+      "minLength": 7,
+      "pattern": "^(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$",
+      "description": "IP address of the Dell OpenManage Enterprise (OME) instance.",
+      "errorMessage": "ome_ip must be a valid IPv4 address. Example: 192.168.1.100"
     }
-  },
-  "required": [
-    "discovery_mechanism"
-  ]
+  }
 }

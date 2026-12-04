@@ -88,10 +88,24 @@ def validate_ome_ip_reachability(config_data, errors, logger=None):
 
 
 def validate_discovery_mechanism(config_data, errors, logger=None):
-    """Validate discovery_mechanism is present and has a supported value."""
-    mechanism = config_data.get("discovery_mechanism", "")
+    """Validate discovery_mechanism.
+
+    An omitted key defaults to 'ome' so configs from before this feature (and
+    upgrades from Omnia 2.3.0.0) keep working without migration. A key that is
+    present but empty, or set to an unsupported value, fails with a clear
+    message naming the key and the supported values.
+    """
+    if "discovery_mechanism" not in config_data:
+        # Omitted -> defaults to 'ome' downstream; nothing to validate.
+        return
+
+    mechanism = config_data.get("discovery_mechanism")
+    if isinstance(mechanism, str):
+        mechanism = mechanism.strip()
+
     if not mechanism:
-        msg = "discovery_config: discovery_mechanism is required. Use 'ome' or 'magellan'."
+        msg = ("discovery_config: discovery_mechanism is empty. "
+               "Set it to 'ome' or 'magellan'.")
         errors.append(msg)
         if logger:
             logger.error(msg)
